@@ -294,6 +294,10 @@ static inline bool XNAToSDL_PresentMode(
 		*presentMode = SDL_GPU_PRESENTMODE_IMMEDIATE;
 		if (!SDL_WindowSupportsGPUPresentMode(device, window, *presentMode))
 		{
+			*presentMode = SDL_GPU_PRESENTMODE_MAILBOX;
+		}
+		if (!SDL_WindowSupportsGPUPresentMode(device, window, *presentMode))
+		{
 			*presentMode = SDL_GPU_PRESENTMODE_VSYNC;
 		}
 		return true;
