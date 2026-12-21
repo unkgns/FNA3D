@@ -48,9 +48,9 @@ else()
 endif()
 
 # Defines
-add_definitions(
-	-DFNA3D_DRIVER_OPENGL
-)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
+	add_definitions(-DFNA3D_DRIVER_OPENGL)
+endif()
 # SDL_GPU does not have a WASM backend, so don't enable it
 if(BUILD_SDL3)
 	add_definitions(-DFNA3D_DRIVER_SDL)
