@@ -68,6 +68,7 @@ typedef int32_t (FNA3DCALL * FNA3D_Image_EOFFunc)(void* context);
  * zoom:	When forcing dimensions, enable this to crop instead of stretch.
  *
  * Returns a block of memory suitable for use with FNA3D_SetTextureData2D.
+ * On decode failure, returns NULL and sets len to zero.
  * Be sure to free the memory with FNA3D_Image_Free after use!
  */
 FNA3DAPI uint8_t* FNA3D_Image_Load(

@@ -230,6 +230,8 @@ uint8_t* FNA3D_Image_Load(
 	if (result == NULL)
 	{
 		FNA3D_LogWarn("Image loading failed: %s", stbi_failure_reason());
+		*len = 0;
+		return NULL;
 	}
 
 	if (	(forceW != -1 && forceH != -1) &&
